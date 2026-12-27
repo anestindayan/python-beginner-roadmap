@@ -92,3 +92,64 @@ if username:
     print(f"Welcome back, {username}!")
 else:
     print("Username cannot be empty.")
+    
+    # ==========================================
+# 7. CHAINED COMPARISONS (PYTHONIC STYLE)
+# ==========================================
+# Instead of: if score >= 50 and score <= 100:
+score = 78
+
+print("\n--- Chained Comparisons ---")
+if 50 <= score <= 100:
+    print(f"Score {score} is a valid passing mark.")
+else:
+    print(f"Score {score} is out of the passing range.")
+
+
+# ==========================================
+# 8. THE pass STATEMENT (PLACEHOLDER)
+# ==========================================
+# Use 'pass' when a block is required by syntax, but you plan to write the code later.
+is_admin = True
+
+print("\n--- pass Statement ---")
+if is_admin:
+    pass  # TODO: Add admin dashboard logic later
+print("Program continues without any IndentationError.")
+
+
+# ==========================================
+# 9. match / case STATEMENT (PYTHON 3.10+)
+# ==========================================
+# A cleaner alternative to long if/elif chains when checking one variable
+# against multiple exact values.
+command = "start"
+
+print("\n--- match / case ---")
+match command:
+    case "start":
+        print("System starting...")
+    case "stop":
+        print("System shutting down...")
+    case "restart":
+        print("System restarting...")
+    case _:  # Wildcard (acts like 'else')
+        print(f"Unknown command: '{command}'")
+
+
+# ==========================================
+# 10. INTERACTIVE MINI-EXERCISE: NUMBER CHECKER
+# ==========================================
+print("\n--- Number Checker ---")
+number = int(input("Enter any whole number: "))
+
+if number > 0:
+    sign = "positive"
+elif number < 0:
+    sign = "negative"
+else:
+    sign = "zero"
+
+parity = "even" if number % 2 == 0 else "odd"
+
+print(f"{number} is {sign} and {parity}.")
